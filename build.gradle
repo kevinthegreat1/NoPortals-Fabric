@@ -1,7 +1,7 @@
 plugins {
 	id 'net.fabricmc.fabric-loom' version '1.18-SNAPSHOT'
 	id 'maven-publish'
-	id 'me.modmuss50.mod-publish-plugin' version '1.1.0'
+	id 'me.modmuss50.mod-publish-plugin' version '2.2.1'
 }
 
 version = project.mod_version
@@ -94,6 +94,8 @@ publishMods {
 	curseforge {
 		projectId = "782514"
 		projectSlug = "no-portals" // Required for discord webhook
+		client = true
+		server = true
 		accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
 		minecraftVersionRange {
 			start = "26.3"
