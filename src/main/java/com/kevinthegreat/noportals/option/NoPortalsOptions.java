@@ -6,14 +6,14 @@ import com.kevinthegreat.noportals.NoPortals;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.Util;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EndGatewayBlock;
 import net.minecraft.world.level.block.EndPortalBlock;
 import net.minecraft.world.level.block.NetherPortalBlock;
-import net.minecraft.server.MinecraftServer;
-import net.minecraft.util.Util;
 import net.minecraft.world.level.storage.LevelResource;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -51,9 +51,9 @@ public class NoPortalsOptions {
     @Nullable
     public SimpleBooleanOption getDisablePortalOption(Block block) {
         return switch (block) {
-            case NetherPortalBlock netherPortal -> disableNetherPortal;
-            case EndPortalBlock endPortal -> disableEndPortal;
-            case EndGatewayBlock endGateway -> disableEndGateway;
+            case NetherPortalBlock _ -> disableNetherPortal;
+            case EndPortalBlock _ -> disableEndPortal;
+            case EndGatewayBlock _ -> disableEndGateway;
             default -> null;
         };
     }

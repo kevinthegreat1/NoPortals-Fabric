@@ -10,11 +10,13 @@ import net.minecraft.world.level.block.Blocks;
 public class NoPortalsTest {
     @GameTest
     public void testDisableNetherPortal(GameTestHelper context) {
+        context.assertTrue(NoPortals.getOptions() != null, "options should not be null");
         testDisablePortal(context, Blocks.NETHER_PORTAL, NoPortals.getOptions().disableNetherPortal);
     }
 
     @GameTest
     public void testDisableEndPortal(GameTestHelper context) {
+        context.assertTrue(NoPortals.getOptions() != null, "options should not be null");
         testDisablePortal(context, Blocks.END_PORTAL, NoPortals.getOptions().disableEndPortal);
     }
 
